@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Login | ClubMate</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+  
+  <h1 class="title">Player Login</h1>
+  <p class="subtitle">Access your training, bookings & updates</p>
+
+  <form class="login-form" onsubmit="event.preventDefault(); window.location.href='player.html';">
+    
+    <label>User ID</label>
+    <input type="text" placeholder="Enter your user ID" required>
+
+    <label>Password</label>
+    <input type="password" placeholder="Enter your password" required>
+
+    <button class="btn-primary">Login</button>
+  </form>
+
+  <div class="extra-links">
+    <a href="#">Forgot Password?</a>
+    <a href="player-register.html" class="new">New Player? Create Account</a>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+</div>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

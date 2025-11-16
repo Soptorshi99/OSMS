@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Coach Management - ClubMate</title>
+  <link rel="stylesheet" href="coaches.css">
+</head>
+<body>
+
+<!-- MOBILE SIDEBAR TOGGLE -->
+<button class="toggle-btn" id="toggleSidebar">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a href="admin.html">Dashboard</a>
+    <a href="members.html">Members</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="#">Bookings</a>
+    <a href="coaches.html" class="active">Coaches</a>
+    <a href="#">Payments</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <h2>Coach Management</h2>
+
+    <button class="add-btn" id="addCoachBtn">➕ Add Coach</button>
+  </header>
+
+  <!-- SEARCH & FILTERS -->
+  <section class="filters" data-animate>
+    <input type="text" id="searchInput" placeholder="Search by coach name or ID...">
+
+    <select id="sportFilter">
+      <option value="">Filter by sport</option>
+      <option value="Football">Football</option>
+      <option value="Tennis">Tennis</option>
+      <option value="Swimming">Swimming</option>
+      <option value="Badminton">Badminton</option>
+      <option value="Fitness">Fitness</option>
+    </select>
+
+    <select id="statusFilter">
+      <option value="">Filter by status</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+  </section>
+
+  <!-- COACH TABLE -->
+  <section class="table-section" data-animate>
+    <table id="coachesTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Coach Name</th>
+          <th>Sport</th>
+          <th>Phone</th>
+          <th>Availability</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- Sample rows -->
+        <tr>
+          <td>C001</td>
+          <td>Arjun Mehra</td>
+          <td>Football</td>
+          <td>9876543210</td>
+          <td>Mon, Wed, Fri</td>
+          <td><span class="tag active">Active</span></td>
+          <td>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Remove</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>C002</td>
+          <td>Neha Gupta</td>
+          <td>Tennis</td>
+          <td>9988776655</td>
+          <td>Tue, Thu</td>
+          <td><span class="tag active">Active</span></td>
+          <td>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Remove</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>C003</td>
+          <td>Rohan Das</td>
+          <td>Swimming</td>
+          <td>9123456780</td>
+          <td>Sat, Sun</td>
+          <td><span class="tag inactive">Inactive</span></td>
+          <td>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Remove</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="coaches.js"></script>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

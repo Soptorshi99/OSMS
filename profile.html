@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Profile | ClubMate</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<!-- MOBILE SIDEBAR BUTTON -->
+<button class="toggle-btn" id="toggleSidebar">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a href="player.html">Dashboard</a>
+    <a href="booking.html">Book Slot</a>
+    <a href="#" class="active">Profile</a>
+    <a href="#">My Sessions</a>
+    <a href="#">Performance</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <h2>My Profile</h2>
+  </header>
+
+  <!-- PROFILE CONTAINER -->
+  <section class="profile-section">
+
+    <div class="profile-left">
+      <img src="https://i.ibb.co/5KQfBTK/avatar.png" class="profile-pic">
+
+      <button class="upload-btn">Change Photo</button>
+
+      <p class="player-name">Player Name</p>
+      <p class="player-role">Football Player</p>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <form class="profile-form">
+
+      <h3>Personal Information</h3>
+
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter full name" required>
+
+      <label>Email</label>
+      <input type="email" placeholder="Enter email" required>
+
+      <label>Phone</label>
+      <input type="text" placeholder="Enter phone number" required>
+
+      <label>Sport</label>
+      <select required>
+        <option>Football</option>
+        <option>Tennis</option>
+        <option>Badminton</option>
+        <option>Swimming</option>
+        <option>Fitness</option>
+      </select>
+
+      <label>Address</label>
+      <input type="text" placeholder="Enter address">
+
+      <h3>Change Password</h3>
+
+      <label>Current Password</label>
+      <input type="password" placeholder="Enter current password">
+
+      <label>New Password</label>
+      <input type="password" placeholder="Enter new password">
+
+      <label>Confirm New Password</label>
+      <input type="password" placeholder="Confirm password">
+
+      <button class="save-btn" type="submit">Save Changes</button>
+
+    </form>
+
+  </section>
+
+</main>
+
+<script src="profile.js"></script>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

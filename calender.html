@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Booking Calendar - ClubMate</title>
+  <link rel="stylesheet" href="calender.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR TOGGLE -->
+<button class="toggle-btn" id="toggleSidebar">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a href="admin.html">Dashboard</a>
+    <a href="members.html">Members</a>
+    <a href="#" class="active">Calendar</a>
+    <a href="#">Bookings</a>
+    <a href="coaches.html">Coaches</a>
+    <a href="#">Payments</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <h2>Booking Calendar</h2>
+
+    <div class="month-control">
+      <button id="prevMonth">←</button>
+      <h3 id="monthLabel"></h3>
+      <button id="nextMonth">→</button>
+    </div>
+  </header>
+
+  <!-- CALENDAR -->
+  <section class="calendar" id="calendar" data-animate></section>
+
+</main>
+
+<!-- BOOKING POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h3>Bookings for <span id="popupDate"></span></h3>
+    <div id="popupBookings"></div>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script src="calender.js"></script>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

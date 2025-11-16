@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Dashboard | ClubMate</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+
+<!-- SIDEBAR TOGGLE (Mobile) -->
+<button id="toggleSidebar" class="toggle-btn">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a class="active" href="#">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="sessions.html">My Sessions</a>
+    <a href="#">Book Slot</a>
+    <a href="#">My Membership</a>
+    <a href="#">Performance</a>
+    <a href="#" onclick="alert('Feature Coming Soon');">Support</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<!-- MAIN SECTION -->
+<main class="main" id="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <h2>Welcome, Player</h2>
+    <div class="top-right">
+      <span class="notif">🔔</span>
+      <img src="https://i.ibb.co/5KQfBTK/avatar.png" class="avatar">
+    </div>
+  </header>
+
+  <!-- PROFILE CARD -->
+  <section class="profile-card" data-animate>
+    <img src="https://i.ibb.co/5KQfBTK/avatar.png" class="p-avatar">
+
+    <div>
+      <h3>Player Name</h3>
+      <p>Football | Joined Jan 2024</p>
+      <span class="status">Active Member</span>
+    </div>
+  </section>
+
+  <!-- UPCOMING SESSIONS -->
+  <section>
+    <h3 class="section-title">Upcoming Sessions</h3>
+
+    <div class="session-grid">
+
+      <div class="session-card" data-animate>
+        <h4>Football Training</h4>
+        <p><strong>Date:</strong> 20 Mar 2025</p>
+        <p><strong>Time:</strong> 6:30 AM</p>
+        <button class="btn-small">View</button>
+      </div>
+
+      <div class="session-card" data-animate>
+        <h4>Fitness Session</h4>
+        <p><strong>Date:</strong> 22 Mar 2025</p>
+        <p><strong>Time:</strong> 5:00 PM</p>
+        <button class="btn-small">View</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUICK BOOKING -->
+  <section>
+    <h3 class="section-title">Quick Booking</h3>
+
+    <div class="quick-grid" data-animate>
+      <button>⚽ Book Football Ground</button>
+      <button>🎾 Book Tennis Court</button>
+      <button>🏊 Book Swimming Slot</button>
+      <button>💪 Join Fitness Program</button>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP STATUS -->
+  <section class="membership-card" data-animate>
+    <h3>Membership Status</h3>
+    <p><strong>Plan:</strong> Premium</p>
+    <p><strong>Valid Till:</strong> 30 Dec 2025</p>
+    <button class="btn-small">Renew</button>
+  </section>
+
+  <!-- PERFORMANCE -->
+  <section>
+    <h3 class="section-title">Performance Stats</h3>
+
+    <div class="performance-box" data-animate>
+      <p>Performance chart will appear here.</p>
+      <p style="font-size:14px; color:#999;">(Coming Soon)</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="player.js"></script>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

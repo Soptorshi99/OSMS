@@ -1,0 +1,142 @@
+/* PLAYER PERFORMANCE PAGE UI */
+
+:root {
+  --purple: #5a2cc7;
+  --purple-dark: #3a1a8f;
+  --bg: #f5f1ff;
+  --white: #ffffff;
+  --border: #ded9f7;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(20, 8, 60, 0.08);
+}
+
+/* Layout */
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  position: fixed;
+  height: 100vh;
+  background: linear-gradient(180deg, var(--purple), var(--purple-dark));
+  color: white;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* Main */
+.main {
+  margin-left: 260px;
+  padding: 26px;
+  width: calc(100% - 260px);
+}
+
+/* Topbar */
+.topbar h2 {
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+/* Stats cards */
+.stats-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-card p {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--purple-dark);
+}
+
+/* Chart */
+.chart-card {
+  text-align: center;
+}
+
+canvas {
+  width: 100%;
+  height: 300px;
+}
+
+/* Achievements */
+.badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: var(--purple);
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  color: white;
+}
+
+/* Sidebar toggle for mobile */
+.toggle-btn {
+  display: none;
+}
+
+/* Mobile */
+@media(max-width:900px){
+  .sidebar { left: -260px; }
+  .sidebar.show { left: 0; }
+
+  .toggle-btn {
+    display: block;
+    position: fixed;
+    top: 14px; left: 14px;
+    background: var(--purple);
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 20px;
+    z-index: 2000;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 70px;
+  }
+
+  .stats-row {
+    flex-direction: column;
+  }
+}
+
+/* Animations */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: 0.4s;
+}
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}

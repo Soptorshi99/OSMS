@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Dashboard | ClubMate</title>
+  <link rel="stylesheet" href="performance.css">
+</head>
+<body>
+
+<button class="toggle-btn" id="toggleSidebar">☰</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a href="player.html">Dashboard</a>
+    <a href="booking.html">Book Slot</a>
+    <a href="profile.html">Profile</a>
+    <a href="sessions.html">My Sessions</a>
+    <a href="performance.html" class="active">Performance</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <h2>Performance Overview</h2>
+  </header>
+
+  <!-- TOP STATS CARDS -->
+  <section class="stats-row" data-animate>
+    <div class="card stat-card">
+      <h3>Sessions Attended</h3>
+      <p id="statSessions">0</p>
+    </div>
+
+    <div class="card stat-card">
+      <h3>Attendance Rate</h3>
+      <p id="statAttendance">0%</p>
+    </div>
+
+    <div class="card stat-card">
+      <h3>Training Hours</h3>
+      <p id="statHours">0h</p>
+    </div>
+  </section>
+
+  <!-- WEEKLY PROGRESS CHART -->
+  <section class="card chart-card" data-animate>
+    <h3>Weekly Activity Chart</h3>
+    <canvas id="performanceChart"></canvas>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="card achievements-card" data-animate>
+    <h3>Achievements</h3>
+    <div class="badges">
+      <span class="badge">🏅 10 Sessions</span>
+      <span class="badge">🔥 Consistency Level 3</span>
+      <span class="badge">⭐ Morning Champion</span>
+    </div>
+  </section>
+
+</main>
+
+<script src="performance.js"></script>
+</body>
+</html>

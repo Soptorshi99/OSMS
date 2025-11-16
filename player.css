@@ -1,0 +1,202 @@
+/* PLAYER DASHBOARD — Fixed Layout Version */
+
+:root {
+  --purple: #5a2cc7;
+  --purple-dark: #3a1a8f;
+  --bg: #f7f4ff;
+  --white: #ffffff;
+  --text: #222;
+  --muted: #6d6d7c;
+  --border: #e1daf7;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(20, 8, 60, 0.08);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  overflow-x: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, var(--purple), var(--purple-dark));
+  color: white;
+  padding: 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.sidebar .logo {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 10px 14px;
+  margin: 6px 0;
+  color: #e8e2ff;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .active {
+  background: rgba(255,255,255,0.16);
+}
+
+.logout-btn {
+  margin-top: 40px;
+  width: 100%;
+  padding: 10px;
+  background: crimson;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+/* MAIN */
+.main {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  padding: 26px;
+  transition: 0.3s;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.notif {
+  font-size: 24px;
+  margin-right: 18px;
+  cursor: pointer;
+}
+
+/* Profile */
+.profile-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: white;
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* Sections */
+.section-title {
+  margin: 26px 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.session-grid,
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 16px;
+}
+
+.session-card,
+.membership-card,
+.performance-box {
+  background: white;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.btn-small {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: var(--purple);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Quick buttons */
+.quick-grid button {
+  padding: 14px;
+  background: var(--purple);
+  border: none;
+  color: white;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Scroll animations */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: 0.45s ease-out;
+}
+
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE FIXES */
+.toggle-btn {
+  display: none;
+}
+
+@media(max-width: 900px){
+
+  /* Sidebar hidden */
+  .sidebar {
+    left: -260px;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
+  /* Show toggle button */
+  .toggle-btn {
+    display: block;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    background: var(--purple);
+    border: none;
+    font-size: 22px;
+    padding: 10px 16px;
+    color: white;
+    border-radius: 10px;
+    z-index: 2000;
+  }
+
+  /* Main takes full width */
+  .main {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 60px;
+  }
+}

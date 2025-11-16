@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | ClubMate</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- MOBILE SIDEBAR TOGGLE -->
+<button id="adminToggleSidebar" class="toggle-btn">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="adminSidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a class="active" href="#">Dashboard</a>
+    <a href="members.html">Members</a>
+    <a href="calender.html">Calendar</a>
+    <a href="coaches.html">Coaches</a>
+    <a href="#">Payments</a>
+    <a href="#">Settings</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<!-- MAIN AREA -->
+<main class="main" id="adminMain">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <h2>Admin Dashboard</h2>
+    <div class="top-right">
+      <span class="notif">🔔</span>
+      <img src="https://i.ibb.co/5KQfBTK/avatar.png" class="avatar">
+    </div>
+  </header>
+
+  <!-- DASHBOARD CARDS -->
+  <section class="cards" data-animate>
+    <div class="card">
+      <h3>Members</h3>
+      <p class="value" data-prefix="">150</p>
+    </div>
+
+    <div class="card">
+      <h3>Earnings</h3>
+      <p class="value" data-prefix="₹">48200</p>
+    </div>
+
+    <div class="card">
+      <h3>Bookings Today</h3>
+      <p class="value" data-prefix="">22</p>
+    </div>
+
+    <div class="card">
+      <h3>Coaches</h3>
+      <p class="value" data-prefix="">8</p>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="table-section" data-animate>
+    <h3>Recent Bookings</h3>
+
+    <table>
+      <tr>
+        <th>Player</th>
+        <th>Sport</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+
+      <tr>
+        <td>Rahul</td>
+        <td>Football</td>
+        <td>18 Mar</td>
+        <td>6:30 AM</td>
+        <td><span class="status success">Confirmed</span></td>
+      </tr>
+
+      <tr>
+        <td>Sunny</td>
+        <td>Tennis</td>
+        <td>18 Mar</td>
+        <td>7:00 AM</td>
+        <td><span class="status pending">Pending</span></td>
+      </tr>
+
+      <tr>
+        <td>Aditi</td>
+        <td>Swimming</td>
+        <td>18 Mar</td>
+        <td>5:00 PM</td>
+        <td><span class="status success">Confirmed</span></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- QUICK ACTIONS -->
+  <section class="quick-actions" data-animate>
+    <h3>Quick Actions</h3>
+
+    <div class="actions-grid">
+      <button>➕ Add Member</button>
+      <button>👤 Add Coach</button>
+      <button>📅 Create Schedule</button>
+      <button>📊 View Reports</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="admin.js"></script>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

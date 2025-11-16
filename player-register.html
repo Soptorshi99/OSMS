@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Registration | ClubMate</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+  <h1 class="title">Player Registration</h1>
+  <p class="subtitle">Create your player account to access all features</p>
+
+  <form class="login-form" onsubmit="event.preventDefault(); alert('Account Created! Redirecting...'); window.location.href='player-login.html';">
+
+    <label>Full Name</label>
+    <input type="text" placeholder="Enter your full name" required>
+
+    <label>Email</label>
+    <input type="email" placeholder="Enter your email" required>
+
+    <label>Phone No.</label>
+    <input type="text" placeholder="Enter your phone number" required>
+
+    <label>Create User ID</label>
+    <input type="text" placeholder="Choose a user ID" required>
+
+    <label>Password</label>
+    <input type="password" placeholder="Create a password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" placeholder="Re-enter password" required>
+
+    <button class="btn-primary">Create Account</button>
+  </form>
+
+  <div class="extra-links">
+    <a href="player-login.html" class="new">Already have an account? Login</a>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+</div>
+
+</body>
+</html>

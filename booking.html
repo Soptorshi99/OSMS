@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Slot | ClubMate</title>
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+<!-- MOBILE SIDEBAR BUTTON -->
+<button class="toggle-btn" id="toggleSidebar">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a href="player.html">Dashboard</a>
+    <a class="active" href="booking.html">Book Slot</a>
+    <a href="profile.html">Profile</a>
+    <a href="#">My Sessions</a>
+    <a href="#">Membership</a>
+    <a href="#">Performance</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <header class="topbar">
+    <h2>Book a Slot</h2>
+  </header>
+
+  <!-- Facility Selection -->
+  <section class="section">
+    <h3>Select Sport / Facility</h3>
+
+    <select id="sportSelect">
+      <option value="">-- Choose Facility --</option>
+      <option value="Football Ground">Football Ground</option>
+      <option value="Tennis Court">Tennis Court</option>
+      <option value="Swimming Pool">Swimming Pool</option>
+      <option value="Badminton Court">Badminton Court</option>
+      <option value="Fitness Training">Fitness Training</option>
+    </select>
+  </section>
+
+  <!-- Date Selection -->
+  <section class="section">
+    <h3>Select Date</h3>
+    <input type="date" id="datePicker">
+  </section>
+
+  <!-- Slot Grid -->
+  <section class="section">
+    <h3>Available Time Slots</h3>
+
+    <div id="slotGrid" class="slot-grid">
+      <!-- Slots will appear via JS -->
+    </div>
+  </section>
+
+</main>
+
+<!-- BOOKING POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-box">
+    <h3>Confirm Booking</h3>
+    <p id="popupText"></p>
+    <button class="confirm-btn" id="confirmBtn">Confirm</button>
+    <button class="cancel-btn" onclick="closePopup()">Cancel</button>
+  </div>
+</div>
+
+<script src="booking.js"></script>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

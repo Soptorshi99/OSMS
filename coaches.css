@@ -1,0 +1,240 @@
+/* COACH MANAGEMENT - Admin UI */
+
+:root {
+  --purple: #5a2cc7;
+  --purple-dark: #3a1a8f;
+  --bg: #f5f1ff;
+  --white: #ffffff;
+  --border: #ded9f7;
+  --radius: 14px;
+  --text: #222;
+  --shadow: 0 10px 28px rgba(20, 8, 60, 0.08);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  overflow-x: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #5a2cc7, #3a1a8f);
+  color: white;
+  padding: 24px;
+  overflow-y: auto;
+  z-index: 1000;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  box-sizing: border-box;
+  box-shadow: 0 0 28px rgba(20, 8, 60, 0.22);
+}
+
+.sidebar .logo {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+/* Sidebar links */
+.sidebar nav a {
+  display: block;
+  padding: 11px 14px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #eadfff;
+  font-size: 15px;
+  transition: 0.18s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Logout button */
+.logout-btn {
+  margin-top: 40px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: crimson;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* MAIN AREA */
+.main {
+  margin-left: 260px !important;
+  width: calc(100% - 260px);
+  padding: 26px;
+  box-sizing: border-box;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+/* Add Coach button */
+.add-btn {
+  background: var(--purple);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Filters */
+.filters {
+  background: var(--white);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* Table */
+.table-section {
+  background: var(--white);
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: var(--bg);
+  text-align: left;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Status tags */
+.tag {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.tag.active {
+  background: #28a745;
+}
+
+.tag.inactive {
+  background: #6c757d;
+}
+
+/* Buttons */
+.edit-btn {
+  padding: 6px 10px;
+  background: var(--purple);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.delete-btn {
+  padding: 6px 10px;
+  background: crimson;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Animations */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: 0.4s ease-out;
+}
+
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE – SIDEBAR TOGGLE */
+.toggle-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    left: -260px;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
+  .toggle-btn {
+    display: block;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 20px;
+    z-index: 2000;
+  }
+
+  .main {
+    margin-left: 0 !important;
+    width: 100%;
+    padding-top: 70px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,193 @@
+/* MEMBER MANAGEMENT - Admin UI */
+
+:root {
+  --purple: #5a2cc7;
+  --purple-dark: #3a1a8f;
+  --bg: #f5f1ff;
+  --white: white;
+  --border: #ded9f7;
+  --radius: 14px;
+  --text: #222;
+  --shadow: 0 10px 28px rgba(20, 8, 60, 0.08);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  overflow-x: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, var(--purple), var(--purple-dark));
+  color: white;
+  padding: 20px;
+  position: fixed;
+  overflow-y: auto;
+  z-index: 1100;
+}
+
+/* TOPBAR */
+.main {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  padding: 26px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.topbar h2 {
+  font-size: 26px;
+  margin: 0;
+}
+
+/* ADD BUTTON */
+.add-btn {
+  background: var(--purple);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* FILTERS */
+.filters {
+  background: white;
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* TABLE */
+.table-section {
+  background: white;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--bg);
+  text-align: left;
+  padding: 10px;
+  font-size: 14px;
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: white;
+}
+
+.tag.active {
+  background: #28a745;
+}
+
+.tag.expired {
+  background: #f0ad4e;
+}
+
+/* Buttons */
+.edit-btn {
+  padding: 6px 10px;
+  background: var(--purple);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.delete-btn {
+  padding: 6px 10px;
+  background: crimson;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+/* ANIMATIONS */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: 0.4s ease-out;
+}
+
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE SIDEBAR */
+.toggle-btn {
+  display: none;
+}
+
+@media(max-width: 900px){
+  .sidebar {
+    left: -260px;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
+  .toggle-btn {
+    display: block;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 22px;
+    z-index: 2000;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 70px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+}

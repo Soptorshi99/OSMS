@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session History | ClubMate Player</title>
+  <link rel="stylesheet" href="sessions.css">
+</head>
+<body>
+
+<button class="toggle-btn" id="toggleSidebar">☰</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">ClubMate</div>
+
+  <nav>
+    <a href="player.html">Dashboard</a>
+    <a href="booking.html">Book Slot</a>
+    <a href="profile.html">Profile</a>
+    <a class="active" href="sessions.html">My Sessions</a>
+    <a href="#">Performance</a>
+  </nav>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <h2>My Session History</h2>
+  </header>
+
+  <section class="filters" data-animate>
+    <input type="text" id="searchInput" placeholder="Search by sport or date...">
+
+    <select id="sportFilter">
+      <option value="">Filter by sport</option>
+      <option value="Football">Football</option>
+      <option value="Tennis">Tennis</option>
+      <option value="Swimming">Swimming</option>
+      <option value="Badminton">Badminton</option>
+      <option value="Fitness">Fitness</option>
+    </select>
+
+    <select id="statusFilter">
+      <option value="">Filter by status</option>
+      <option value="Upcoming">Upcoming</option>
+      <option value="Completed">Completed</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+  </section>
+
+  <section class="table-section" data-animate>
+    <table id="sessionTable">
+      <thead>
+        <tr>
+          <th>Session ID</th>
+          <th>Sport</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>S001</td>
+          <td>Football</td>
+          <td>2025-03-04</td>
+          <td>6:30 AM</td>
+          <td><span class="tag completed">Completed</span></td>
+        </tr>
+
+        <tr>
+          <td>S002</td>
+          <td>Tennis</td>
+          <td>2025-03-05</td>
+          <td>5:00 PM</td>
+          <td><span class="tag upcoming">Upcoming</span></td>
+        </tr>
+
+        <tr>
+          <td>S003</td>
+          <td>Swimming</td>
+          <td>2025-03-01</td>
+          <td>7:30 PM</td>
+          <td><span class="tag cancelled">Cancelled</span></td>
+        </tr>
+      </tbody>
+
+    </table>
+  </section>
+
+</main>
+
+<script src="sessions.js"></script>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>

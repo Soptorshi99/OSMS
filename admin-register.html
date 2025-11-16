@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Registration | ClubMate</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+  <h1 class="title">Admin Registration</h1>
+  <p class="subtitle">Register your club and become an admin</p>
+
+  <form class="login-form" onsubmit="event.preventDefault(); alert('Admin Account Created! Redirecting...'); window.location.href='admin-login.html';">
+
+    <label>Club Name</label>
+    <input type="text" placeholder="Enter your club name" required>
+
+    <label>Owner / Admin Name</label>
+    <input type="text" placeholder="Enter your name" required>
+
+    <label>Email</label>
+    <input type="email" placeholder="Enter your email" required>
+
+    <label>Phone No.</label>
+    <input type="text" placeholder="Enter your phone number" required>
+
+    <label>Create Admin ID</label>
+    <input type="text" placeholder="Choose an admin ID" required>
+
+    <label>Password</label>
+    <input type="password" placeholder="Create a password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" placeholder="Re-enter password" required>
+
+    <button class="btn-primary">Register Club</button>
+  </form>
+
+  <div class="extra-links">
+    <a href="admin-login.html" class="new">Already an admin? Login</a>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+</div>
+<script src="mock/seedData.js"></script>
+<script src="mock/mockBackend.js"></script>
+</body>
+</html>
